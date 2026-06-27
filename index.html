@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush Rush | Beauty Salon · Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #C1607A;
+    --blush:   #F2C4CE;
+    --ivory:   #FDF8F5;
+    --charcoal:#2C2C2C;
+    --gold:    #D4A96A;
+    --muted:   #7a6672;
+    --light-bg:#FFF5F7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── PETAL CANVAS ── */
+  #petals {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(253,248,245,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(193,96,122,0.12);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(193,96,122,0.10); }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--rose);
+    letter-spacing: 0.03em;
+    z-index: 101;
+    position: relative;
+  }
+  .logo span { color: var(--gold); font-style: italic; }
+
+  /* Desktop nav links */
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: .04em;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: #fff !important;
+    padding: .48rem 1.2rem;
+    border-radius: 50px;
+    transition: background .25s, transform .2s !important;
+  }
+  .nav-cta:hover { background: #a84e67 !important; transform: translateY(-1px); }
+
+  /* ── HAMBURGER BUTTON ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px; height: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 101;
+    position: relative;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--charcoal);
+    border-radius: 2px;
+    transition: transform .35s ease, opacity .25s ease, background .25s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--rose); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--rose); }
+
+  /* ── MOBILE MENU DRAWER ── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(253,248,245,0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+  }
+  .mobile-menu.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+  .mobile-menu ul {
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+  .mobile-menu ul li a {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: .7rem 2rem;
+    transition: color .2s;
+    letter-spacing: .02em;
+  }
+  .mobile-menu ul li a:hover { color: var(--rose); }
+  .mobile-menu .mobile-cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: var(--rose);
+    color: #fff;
+    padding: .85rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    letter-spacing: .04em;
+    box-shadow: 0 6px 20px rgba(193,96,122,0.3);
+    transition: background .2s, transform .2s;
+  }
+  .mobile-menu .mobile-cta:hover { background: #a84e67; transform: translateY(-2px); }
+  .mobile-menu-footer {
+    margin-top: 2.5rem;
+    font-size: .82rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding-top: 5rem;
+    z-index: 1;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    padding: .3rem .9rem;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp .7s .3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.18;
+    color: var(--charcoal);
+    opacity: 0;
+    animation: fadeUp .7s .5s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    margin-top: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp .7s .7s forwards;
+  }
+
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .7s .9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    padding: .8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    transition: transform .2s, background .2s, box-shadow .2s;
+    box-shadow: 0 4px 18px rgba(193,96,122,0.28);
+  }
+  .btn-primary:hover { background: #a84e67; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193,96,122,0.34); }
+
+  .btn-ghost {
+    border: 1.5px solid var(--rose);
+    color: var(--rose);
+    padding: .8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .btn-ghost:hover { background: var(--rose); color: #fff; transform: translateY(-2px); }
+
+  /* hero illustration */
+  .hero-art {
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0;
+    animation: fadeIn .9s 1s forwards;
+  }
+
+  .hero-art svg { width: 100%; max-width: 380px; filter: drop-shadow(0 20px 40px rgba(193,96,122,0.18)); }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: .6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    line-height: 1.22;
+    color: var(--charcoal);
+  }
+
+  .section-sub {
+    margin-top: .8rem;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 6rem 5%;
+    background: var(--light-bg);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .pillar {
+    background: white;
+    border-radius: 16px;
+    padding: 1.4rem;
+    border: 1px solid rgba(193,96,122,0.10);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(193,96,122,0.12); }
+
+  .pillar-icon { font-size: 1.7rem; margin-bottom: .6rem; }
+  .pillar h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--rose); margin-bottom: .3rem; }
+  .pillar p { font-size: .84rem; color: var(--muted); line-height: 1.65; }
+
+  .about-visual { display: flex; justify-content: center; }
+  .about-visual svg { width: 100%; max-width: 340px; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 6rem 5%;
+  }
+
+  .services-header { text-align: center; max-width: 580px; margin: 0 auto 3.5rem; }
+  .services-header .section-sub { margin: .8rem auto 0; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem 1.6rem;
+    border: 1px solid rgba(193,96,122,0.08);
+    transition: transform .3s, box-shadow .3s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(193,96,122,0.14); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--blush), #fce8ed);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    margin-bottom: .5rem;
+  }
+
+  .service-card p { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+
+  /* service-price removed */
+
+  /* ── EXPERIENCE / WHY US ── */
+  #why {
+    padding: 6rem 5%;
+    background: linear-gradient(135deg, #2C2C2C 0%, #3d2530 100%);
+    color: white;
+  }
+
+  .why-inner { max-width: 1100px; margin: auto; }
+  .why-inner .section-title { color: white; }
+  .why-inner .section-sub { color: rgba(255,255,255,.65); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-card {
+    padding: 1.8rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05);
+    transition: border-color .3s, background .3s;
+  }
+  .why-card:hover { border-color: var(--rose); background: rgba(193,96,122,.08); }
+
+  .why-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .why-card h4 { margin: .5rem 0 .4rem; font-size: .95rem; color: white; font-weight: 600; }
+  .why-card p { font-size: .84rem; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+  /* ── BOOKING / CONTACT ── */
+  #contact {
+    padding: 6rem 5%;
+    background: var(--light-bg);
+  }
+
+  .contact-wrap {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 { font-family:'Playfair Display',serif; font-size:clamp(1.7rem,3vw,2.4rem); color:var(--charcoal); margin-bottom:1rem; }
+  .contact-info p { color:var(--muted); line-height:1.8; font-size:.95rem; margin-bottom:2rem; }
+
+  .info-item {
+    display: flex; gap: .9rem; align-items: flex-start;
+    margin-bottom: 1.2rem;
+  }
+  .info-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: white;
+    border: 1px solid rgba(193,96,122,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .info-text strong { display:block; font-size:.85rem; font-weight:600; color:var(--charcoal); }
+  .info-text span { font-size:.83rem; color:var(--muted); }
+
+  .contact-form {
+    background: white;
+    border-radius: 24px;
+    padding: 2.4rem;
+    border: 1px solid rgba(193,96,122,0.10);
+    box-shadow: 0 8px 32px rgba(193,96,122,0.07);
+  }
+
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1.4rem;
+    color: var(--charcoal);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+  .form-group label { font-size: .8rem; font-weight: 600; color: var(--charcoal); letter-spacing: .03em; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1.5px solid rgba(193,96,122,0.15);
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    font-family: 'Inter', sans-serif;
+    font-size: .88rem;
+    color: var(--charcoal);
+    background: var(--ivory);
+    transition: border-color .25s, box-shadow .25s;
+    outline: none;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(193,96,122,0.12);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: .9rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(193,96,122,0.28);
+  }
+  .submit-btn:hover { background: #a84e67; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193,96,122,0.34); }
+
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 1.2rem;
+    background: rgba(193,96,122,0.07);
+    border-radius: 12px;
+    margin-top: 1rem;
+    color: var(--rose);
+    font-size: .9rem;
+    font-weight: 500;
+  }
+
+  /* ── MAP ── */
+  #map-section {
+    padding: 5rem 5%;
+  }
+  .map-wrap { max-width: 1100px; margin: auto; }
+  .map-header { margin-bottom: 2rem; }
+  .map-frame {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(193,96,122,0.12);
+    border: 1px solid rgba(193,96,122,0.10);
+    height: 420px;
+  }
+  .map-frame iframe { width: 100%; height: 100%; border: none; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    padding: 6rem 5%;
+    background: var(--light-bg);
+  }
+
+  .reviews-header { text-align: center; max-width: 520px; margin: 0 auto 3rem; }
+  .reviews-header .section-sub { margin: .8rem auto 0; }
+
+  .reviews-inner { max-width: 1100px; margin: auto; }
+
+  #reviews-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-bottom: 2.5rem;
+    min-height: 100px;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    border: 1px solid rgba(193,96,122,0.10);
+    animation: fadeUp .5s ease forwards;
+  }
+
+  .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: .6rem; letter-spacing: .05em; }
+  .review-text { font-size: .9rem; color: var(--charcoal); line-height: 1.7; margin-bottom: .9rem; font-style: italic; }
+  .review-author { font-size: .8rem; font-weight: 600; color: var(--rose); }
+  .review-date { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+
+  .review-form-box {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(193,96,122,0.10);
+    max-width: 560px;
+    margin: auto;
+    box-shadow: 0 4px 24px rgba(193,96,122,0.07);
+  }
+  .review-form-box h3 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:1.2rem; color:var(--charcoal); }
+
+  .star-picker { display:flex; gap:.3rem; margin-bottom:1rem; font-size:1.5rem; cursor:pointer; }
+  .star-picker span { color:#ddd; transition:color .15s; }
+  .star-picker span.lit { color:var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    padding: 2.5rem 5%;
+  }
+  footer .logo { color: var(--blush); font-size: 1.2rem; margin-bottom: .5rem; display:block; }
+  footer p { font-size: .82rem; line-height: 1.8; }
+  footer a { color: var(--blush); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .map-frame { height: 280px; }
+    .about-pillars { grid-template-columns: 1fr; }
+    #reviews-list { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-sub { font-size: .95rem; }
+    .btn-primary, .btn-ghost { padding: .7rem 1.4rem; font-size: .85rem; }
+    .section-title { font-size: 1.7rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-form { padding: 1.5rem; }
+    .review-form-box { padding: 1.4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #petals { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="petals"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Blush <span>Rush</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <ul>
+    <li><a href="#about"    class="mobile-nav-link">About</a></li>
+    <li><a href="#services" class="mobile-nav-link">Services</a></li>
+    <li><a href="#why"      class="mobile-nav-link">Why Us</a></li>
+    <li><a href="#reviews"  class="mobile-nav-link">Reviews</a></li>
+    <li><a href="#map-section" class="mobile-nav-link">Find Us</a></li>
+  </ul>
+  <a href="#contact" class="mobile-cta mobile-nav-link">✦ Book Appointment</a>
+  <div class="mobile-menu-footer">
+    📞 +92 300 000 0000 &nbsp;·&nbsp; Karachi, Pakistan
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-tag">✦ Beauty Salon · Karachi</span>
+      <h1>Where Every Look<br>Becomes Your <em>Signature</em></h1>
+      <p class="hero-sub">Blush Rush is Karachi's boutique beauty sanctuary — a calm, professional space where skilled hands and premium products come together to bring out the best version of you.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book an Appointment</a>
+        <a href="#services" class="btn-ghost">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- Accessories SVG illustration -->
+      <svg viewBox="0 0 380 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Mirror -->
+        <ellipse cx="190" cy="155" rx="90" ry="110" fill="#fff" stroke="#F2C4CE" stroke-width="14"/>
+        <ellipse cx="190" cy="155" rx="75" ry="94" fill="#FDF8F5"/>
+        <rect x="183" y="268" width="14" height="60" rx="7" fill="#D4A96A"/>
+        <rect x="158" y="322" width="64" height="10" rx="5" fill="#D4A96A"/>
+        <!-- Reflection shimmer -->
+        <ellipse cx="215" cy="120" rx="14" ry="22" fill="#F2C4CE" opacity=".45"/>
+        <ellipse cx="228" cy="140" rx="6" ry="10" fill="#fff" opacity=".55"/>
+
+        <!-- Lipstick left -->
+        <rect x="68" y="200" width="28" height="80" rx="8" fill="#C1607A"/>
+        <rect x="68" y="200" width="28" height="18" rx="4" fill="#a84e67"/>
+        <polygon points="68,200 96,200 82,170" fill="#e8809a"/>
+        <rect x="62" y="274" width="40" height="16" rx="6" fill="#D4A96A"/>
+
+        <!-- Lipstick right -->
+        <rect x="284" y="210" width="24" height="70" rx="8" fill="#D4A96A"/>
+        <rect x="284" y="210" width="24" height="16" rx="4" fill="#b8873a"/>
+        <polygon points="284,210 308,210 296,183" fill="#e8c07a"/>
+        <rect x="279" y="274" width="34" height="14" rx="6" fill="#c1607a"/>
+
+        <!-- Makeup brush bottom-left -->
+        <rect x="100" y="305" width="10" height="70" rx="5" fill="#D4A96A" transform="rotate(-20,105,340)"/>
+        <ellipse cx="98" cy="305" rx="9" ry="18" fill="#F2C4CE" transform="rotate(-20,98,305)"/>
+
+        <!-- Makeup brush bottom-right -->
+        <rect x="265" y="300" width="10" height="65" rx="5" fill="#c1607a" transform="rotate(18,270,332)"/>
+        <ellipse cx="272" cy="300" rx="9" ry="16" fill="#blush" fill="#F2C4CE" transform="rotate(18,272,300)"/>
+
+        <!-- Small sparkles -->
+        <circle cx="130" cy="80" r="4" fill="#D4A96A" opacity=".7"/>
+        <circle cx="255" cy="70" r="3" fill="#C1607A" opacity=".6"/>
+        <circle cx="60"  cy="170" r="3" fill="#F2C4CE" opacity=".8"/>
+        <circle cx="320" cy="175" r="4" fill="#D4A96A" opacity=".65"/>
+        <circle cx="190" cy="40"  r="5" fill="#C1607A" opacity=".45"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Salon Built on<br>Care &amp; Craft</h2>
+      <p class="section-sub">Blush Rush was born from a simple belief — every person deserves a beauty experience that feels personal, unhurried, and genuinely transformative. We are not a production line. We are your beauty team.</p>
+      <p class="section-sub" style="margin-top:.8rem;">From the moment you step in, the focus is entirely on you: your skin, your style, your comfort. No upsells, no pressure. Just skilled professionals who love what they do.</p>
+
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🌸</div>
+          <h4>Hygienic Standards</h4>
+          <p>Sanitised tools and freshly prepared products for every single client, every single time.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">✂️</div>
+          <h4>Skilled Hands</h4>
+          <p>Our team is trained in contemporary techniques and keeps growing with the industry.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🕯️</div>
+          <h4>Calm Atmosphere</h4>
+          <p>Soft lighting, gentle music, no rush. A visit here is a moment for yourself.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">💎</div>
+          <h4>Premium Products</h4>
+          <p>We use trusted professional-grade brands that are kind to your skin and hair.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <svg viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Perfume bottle -->
+        <rect x="100" y="120" width="120" height="160" rx="22" fill="#FDF8F5" stroke="#F2C4CE" stroke-width="3"/>
+        <rect x="130" y="95"  width="60"  height="30"  rx="10" fill="#F2C4CE"/>
+        <rect x="148" y="78"  width="24"  height="20"  rx="6"  fill="#D4A96A"/>
+        <rect x="108" y="168" width="104" height="60"  rx="4"  fill="#fff" opacity=".6"/>
+        <!-- Label text lines -->
+        <rect x="120" y="178" width="80" height="5" rx="2.5" fill="#C1607A" opacity=".5"/>
+        <rect x="128" y="190" width="64" height="4" rx="2" fill="#D4A96A" opacity=".5"/>
+        <rect x="134" y="201" width="52" height="3" rx="1.5" fill="#C1607A" opacity=".35"/>
+
+        <!-- Nail polish bottle left -->
+        <rect x="38" y="220" width="40" height="100" rx="10" fill="#C1607A"/>
+        <rect x="38" y="218" width="40" height="16" rx="6" fill="#a84e67"/>
+        <rect x="45" y="200" width="26" height="22" rx="5" fill="#D4A96A"/>
+
+        <!-- Nail polish bottle right -->
+        <rect x="242" y="230" width="36" height="90" rx="9" fill="#F2C4CE" stroke="#D4A96A" stroke-width="2"/>
+        <rect x="242" y="228" width="36" height="14" rx="5" fill="#D4A96A"/>
+        <rect x="248" y="212" width="24" height="20" rx="5" fill="#C1607A"/>
+
+        <!-- Scissor icon top-left -->
+        <circle cx="72" cy="120" r="28" fill="white" stroke="#F2C4CE" stroke-width="2"/>
+        <text x="72" y="128" font-size="22" text-anchor="middle" fill="#C1607A">✂</text>
+
+        <!-- Flower accent -->
+        <circle cx="248" cy="118" r="28" fill="white" stroke="#F2C4CE" stroke-width="2"/>
+        <text x="248" y="126" font-size="22" text-anchor="middle">🌸</text>
+
+        <!-- Sparkles -->
+        <circle cx="55"  cy="195" r="4" fill="#D4A96A" opacity=".6"/>
+        <circle cx="270" cy="195" r="3" fill="#C1607A" opacity=".6"/>
+        <circle cx="160" cy="60"  r="5" fill="#F2C4CE" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Services Tailored to You</h2>
+    <p class="section-sub">Each service is performed with full attention, quality products, and techniques suited to your unique needs.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">💆‍♀️</div>
+      <h3>Facial Treatments</h3>
+      <p>Deep-cleansing, hydrating, and brightening facials tailored to your skin type. We address dullness, pigmentation, and sensitivity with professional-grade care.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💇‍♀️</div>
+      <h3>Hair Styling &amp; Cuts</h3>
+      <p>Expert cuts, blowouts, and styling for any occasion — from a polished everyday look to a full bridal transformation.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Hair Colouring</h3>
+      <p>Full colour, highlights, balayage, and toning using ammonia-low professional products that keep your hair healthy and vibrant.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💅</div>
+      <h3>Manicure &amp; Pedicure</h3>
+      <p>Classic, gel, and French manicures — paired with a deeply relaxing pedicure experience using nourishing scrubs and soaks.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🪄</div>
+      <h3>Threading &amp; Waxing</h3>
+      <p>Precision threading for brows and upper lip, and gentle waxing services — quick, clean, and effective.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👰</div>
+      <h3>Bridal Packages</h3>
+      <p>Complete bridal makeover packages including hair, makeup, skincare prep, and nail services — planned around your big day with a trial session included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <span class="section-label">The Blush Rush Difference</span>
+      <h2 class="section-title" style="color:white;">Why Clients Keep<br>Coming Back</h2>
+      <p class="section-sub">We don't believe in rushing beauty. We believe in doing it right — and making you feel genuinely cared for in the process.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="num">01</div>
+        <h4>One-on-One Attention</h4>
+        <p>Your appointment is yours. We don't overbook, so you always get the time and focus you deserve.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">02</div>
+        <h4>Honest Advice</h4>
+        <p>We tell you what will work for your skin and hair — not what costs more. Transparency is non-negotiable here.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">03</div>
+        <h4>Consistent Results</h4>
+        <p>Our processes are documented and followed precisely so you get the same great result every visit.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">04</div>
+        <h4>Safe &amp; Comfortable</h4>
+        <p>A clean, welcoming environment designed so every client — whether it's their first or fiftieth visit — feels completely at ease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <span class="section-label">Get in Touch</span>
+      <h2>Ready for Your<br>Blush Rush Experience?</h2>
+      <p>Fill in the form and we'll confirm your appointment within a few hours. Walk-ins are welcome too — we'll do our best to fit you in.</p>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <strong>Location</strong>
+          <span>Karachi, Pakistan</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <strong>Phone / WhatsApp</strong>
+          <span>+92 300 000 0000</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <strong>Hours</strong>
+          <span>Mon – Sat: 10 AM – 8 PM &nbsp;|&nbsp; Sun: 11 AM – 6 PM</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div class="info-text">
+          <strong>Email</strong>
+          <span>hello@blushrush.pk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Book Your Appointment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="Aisha">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lname" placeholder="Khan">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="phone" placeholder="+92 3XX XXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select id="service-select">
+          <option value="">Select a service…</option>
+          <option>Facial Treatment</option>
+          <option>Hair Styling &amp; Cut</option>
+          <option>Hair Colouring</option>
+          <option>Manicure &amp; Pedicure</option>
+          <option>Threading &amp; Waxing</option>
+          <option>Bridal Package</option>
+          <option>Other / Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="appt-date">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <input type="time" id="appt-time">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Anything we should know?</label>
+        <textarea id="notes" rows="3" placeholder="Allergies, special requests, questions…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitBooking()">✦ Confirm Booking Request</button>
+      <div id="form-success">🌸 Thank you! We'll confirm your appointment via WhatsApp shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="map-wrap">
+    <div class="map-header reveal">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">We're in Karachi</h2>
+      <p class="section-sub" style="margin-top:.5rem;">Located in the heart of Karachi. Easy to reach, with parking nearby.</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231974.74714688944!2d66.86745285!3d24.8607356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e06651d4bbf%3A0x9cf92f44555a0c23!2sKarachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1718000000000!5m2!1sen!2s"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <span class="section-label">Client Words</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub">These are real reviews left by real clients. We don't edit them — we earn them.</p>
+    </div>
+
+    <div id="reviews-list">
+      <!-- seeded with a couple of illustrative examples — clearly labelled as early client feedback -->
+    </div>
+
+    <div class="review-form-box reveal">
+      <h3>Leave Your Review ✨</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="r-name" placeholder="Fatima S.">
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-picker" id="star-picker">
+          <span data-v="1">★</span>
+          <span data-v="2">★</span>
+          <span data-v="3">★</span>
+          <span data-v="4">★</span>
+          <span data-v="5">★</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea id="r-text" rows="3" placeholder="Share your experience at Blush Rush…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitReview()">Post My Review</button>
+      <div id="review-success" style="display:none;margin-top:1rem;text-align:center;color:var(--rose);font-size:.9rem;font-weight:500;">🌸 Thank you for sharing your experience!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Blush <span style="color:var(--gold);font-style:italic;">Rush</span></span>
+  <p>Beauty Salon · Karachi, Pakistan</p>
+  <p style="margin-top:.4rem;">
+    <a href="tel:+923000000000">+92 300 000 0000</a> &nbsp;·&nbsp;
+    <a href="mailto:hello@blushrush.pk">hello@blushrush.pk</a>
+  </p>
+  <p style="margin-top:1rem;font-size:.75rem;opacity:.45;">© 2026 Blush Rush. All rights reserved.</p>
+</footer>
+
+<script>
+/* ── PETAL CANVAS ── */
+const canvas = document.getElementById('petals');
+const ctx    = canvas.getContext('2d');
+let petals   = [];
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const colors = ['#F2C4CE','#C1607A','#D4A96A','#f7dde3'];
+
+function spawnPetal() {
+  petals.push({
+    x:     Math.random() * canvas.width,
+    y:     canvas.height + 10,
+    r:     Math.random() * 6 + 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    speed: Math.random() * 0.6 + 0.3,
+    drift: (Math.random() - 0.5) * 0.5,
+    opacity: Math.random() * 0.5 + 0.25,
+    angle: Math.random() * Math.PI * 2,
+    spin:  (Math.random() - 0.5) * 0.03,
+  });
+}
+
+function drawPetal(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.angle);
+  ctx.globalAlpha = p.opacity;
+  ctx.fillStyle   = p.color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, p.r, p.r * 1.7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animPetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (Math.random() < 0.04) spawnPetal();
+  petals = petals.filter(p => p.y > -20);
+  petals.forEach(p => {
+    p.y     -= p.speed;
+    p.x     += p.drift;
+    p.angle += p.spin;
+    drawPetal(p);
+  });
+  requestAnimationFrame(animPetals);
+}
+animPetals();
+
+/* ── MOBILE MENU ── */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+
+function openMenu() {
+  hamburger.classList.add('open');
+  mobileMenu.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.contains('open') ? closeMenu() : openMenu();
+});
+
+// Close on any nav link tap
+document.querySelectorAll('.mobile-nav-link').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// Close on Escape key
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ── STAR PICKER ── */
+let selectedStars = 0;
+const starPicker = document.getElementById('star-picker');
+starPicker.querySelectorAll('span').forEach(s => {
+  s.addEventListener('mouseover', () => {
+    const v = +s.dataset.v;
+    starPicker.querySelectorAll('span').forEach(x => x.classList.toggle('lit', +x.dataset.v <= v));
+  });
+  s.addEventListener('click', () => {
+    selectedStars = +s.dataset.v;
+  });
+  starPicker.addEventListener('mouseleave', () => {
+    starPicker.querySelectorAll('span').forEach(x => x.classList.toggle('lit', +x.dataset.v <= selectedStars));
+  });
+});
+
+/* ── REVIEWS ── */
+let reviews = JSON.parse(localStorage.getItem('br_reviews') || '[]');
+
+function renderReviews() {
+  const list = document.getElementById('reviews-list');
+  if (!reviews.length) {
+    list.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:.9rem;padding:1rem 0;">Be the first to share your Blush Rush experience ✨</p>';
+    return;
+  }
+  list.innerHTML = reviews.slice().reverse().map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="review-author">${r.name}</div>
+      <div class="review-date">${r.date}</div>
+    </div>
+  `).join('');
+}
+renderReviews();
+
+function submitReview() {
+  const name = document.getElementById('r-name').value.trim();
+  const text = document.getElementById('r-text').value.trim();
+  if (!name || !text || !selectedStars) { alert('Please fill in your name, rating, and review.'); return; }
+  const review = {
+    name,
+    text,
+    stars: selectedStars,
+    date: new Date().toLocaleDateString('en-PK', { year:'numeric', month:'short', day:'numeric' })
+  };
+  reviews.push(review);
+  localStorage.setItem('br_reviews', JSON.stringify(reviews));
+  renderReviews();
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-text').value = '';
+  selectedStars = 0;
+  starPicker.querySelectorAll('span').forEach(x => x.classList.remove('lit'));
+  document.getElementById('review-success').style.display = 'block';
+  setTimeout(() => document.getElementById('review-success').style.display = 'none', 3500);
+}
+
+/* ── BOOKING FORM ── */
+function submitBooking() {
+  const fname = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const svc   = document.getElementById('service-select').value;
+  if (!fname || !phone || !svc) { alert('Please fill in your name, phone, and the service you want.'); return; }
+  document.getElementById('form-success').style.display = 'block';
+  document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea').forEach(el => el.value = '');
+  setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
+}
+</script>
+</body>
+</html>
